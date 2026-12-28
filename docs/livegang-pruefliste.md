@@ -1,6 +1,6 @@
 # Prüfliste für den Livegang
 
-Erst wenn alles abgehakt ist, kommt `STATUS` auf `live`.
+Die Seite ist seit dem 28.12.2026 auf Wunsch des Verantwortlichen live. Die offenen Punkte unten sind danach nachzuholen.
 
 - [x] **E-Mail-Adresse:** Platzhalter `[[E-MAIL]]` in Impressum und Datenschutz ersetzt.
 - [ ] **Impressum:** Anschrift vom Verantwortlichen bestätigt.
@@ -10,4 +10,4 @@ Erst wenn alles abgehakt ist, kommt `STATUS` auf `live`.
   - [ ] Speicherdauer von Zugriffsdaten und Nachrichten
 - [ ] **Link zur Homepage des Künstlers:** Ziel erreichbar und richtig.
 - [ ] **Gerätetest** auf iPhone (Safari) und Android (Chrome): Bildstreifen, Großansicht samt Verschieben und Zoomen, Drück-Effekt des Knopfs, Abstand zu Kamera und Gestenleiste, Quer- und Hochformat.
-- [ ] **Vorschau beendet:** `noindex` und Vorschau-Hinweis auf allen Seiten entfernt, `robots.txt` freigegeben, Tests mit `STATUS=live` grün.
+- [x] **Vorschau beendet:** `noindex` und Vorschau-Hinweis auf allen Seiten entfernt, `robots.txt` freigegeben, Tests mit `STATUS=live` grün.

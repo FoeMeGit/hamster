@@ -352,7 +352,9 @@ def test_wortlaut():
     beschreibungen = [m.get("content") for m in seite.iter("meta") if m.get("name") == "description"]
     assert beschreibungen == [BESCHREIBUNG]
     assert text_von(next(seite.iter("h1"))) == UEBERSCHRIFT
-    assert text_von(seite.find("body")) == " ".join(SICHTBARER_TEXT)
+    # Der Vorschau-Hinweis steht nur auf der Seite, solange STATUS "vorschau" ist.
+    erwartet = [t for t in SICHTBARER_TEXT if status() == "vorschau" or not t.startswith("Vorschau –")]
+    assert text_von(seite.find("body")) == " ".join(erwartet)
 
 
 def test_fotolinks_sagen_was_passiert():
