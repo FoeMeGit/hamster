@@ -2,7 +2,7 @@
 
 Erst wenn alles abgehakt ist, kommt `STATUS` auf `live`.
 
-- [ ] **E-Mail-Adresse:** Platzhalter `[[E-MAIL]]` in Impressum und Datenschutz ersetzt.
+- [x] **E-Mail-Adresse:** Platzhalter `[[E-MAIL]]` in Impressum und Datenschutz ersetzt.
 - [ ] **Impressum:** Anschrift vom Verantwortlichen bestätigt.
 - [ ] **Datenschutz rechtlich geprüft,** insbesondere:
   - [ ] Hosting: aktuelle Grundlage der Übermittlung in die USA laut GitHub (EU-US Data Privacy Framework, Standardvertragsklauseln)
