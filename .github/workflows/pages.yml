@@ -11,25 +11,26 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   pruefen:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements-dev.txt pytest-github-actions-annotate-failures
+      - run: pip install -r requirements-dev.txt pytest-github-actions-annotate-failures pytest-timeout
       - run: python -m playwright install --with-deps chromium
-      - run: python -m pytest -q
+      - run: python -m pytest -q --timeout=120
 
   veroeffentlichen:
     needs: pruefen
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: seite-veroeffentlichen
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

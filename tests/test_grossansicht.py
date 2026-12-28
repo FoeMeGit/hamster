@@ -219,7 +219,17 @@ def test_erst_vorschau_dann_grosses_foto(seite, name, breite, hoehe):
     page = seite(breite, hoehe)
     gross = {"wal-fluke": "wal-fluke-1280.avif"}.get(name, f"{name}-1440.avif")
     angehalten = []
-    page.route(f"**/{gross}", lambda anfrage: angehalten.append(anfrage))
+    freigegeben = []
+
+    def halte_an(anfrage):
+        # Nur die erste Anfrage wird angehalten. Spätere (etwa wenn das Bild nicht aus dem
+        # Zwischenspeicher kommt) laufen durch, sonst bliebe das Foto für immer unfertig.
+        if freigegeben:
+            anfrage.continue_()
+        else:
+            angehalten.append(anfrage)
+
+    page.route(f"**/{gross}", halte_an)
     page.reload()  # Umleitungen greifen bei file:// erst ab dem nächsten Laden
     link = page.locator(f"a.bild[href*='{name}']")
     link.scroll_into_view_if_needed()
@@ -229,6 +239,7 @@ def test_erst_vorschau_dann_grosses_foto(seite, name, breite, hoehe):
     foto = page.locator("dialog.gross img")
     assert foto.evaluate("b => [b.src, b.complete, b.naturalWidth > 0]") == [vorschau, True, True]
     assert len(angehalten) == 1
+    freigegeben.append(True)
     angehalten[0].continue_()
     page.wait_for_function(GROSSES_FOTO_DA, arg=gross)
     # Nach dem Wechsel der Adresse lädt das Bild aus dem Zwischenspeicher nach: erst fertig, dann messen.
