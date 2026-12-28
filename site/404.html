@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Hier steht nichts – Goldhamster und Weißer Wal</title>
+  <style>
+    /* Die Fehlerseite erscheint unter beliebigen Adressen und bringt ihr Aussehen
+       selbst mit. Farben und Schriftfolge sind aus css/site.css übernommen. */
+    :root {
+      color-scheme: light dark;
+      --grund: #eff4ea;
+      --text: #14291d;
+      --linie: #c6d3c2;
+      --akzent: #e8b21f;
+      --fokus: #8a6100;
+      --rand: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --grund: #1a2c22;
+        --text: #e9f0e4;
+        --linie: #3a5043;
+        --akzent: #edbb35;
+        --fokus: #edbb35;
+      }
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding-top: env(safe-area-inset-top);
+      background-color: var(--grund);
+      color: var(--text);
+      font-family: "Commissioner", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.5;
+    }
+
+    header,
+    main,
+    footer,
+    .vorschau {
+      padding-inline: max(var(--rand), (100% - 1120px) / 2);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    header {
+      padding-top: 18px;
+      font-weight: 700;
+    }
+
+    main {
+      padding-block: 3.5rem;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: min(2.5rem, 11vw);
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      text-wrap: balance;
+    }
+
+    main p + p {
+      margin-top: 24px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: var(--akzent);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.3em;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--fokus);
+      outline-offset: 3px;
+    }
+
+    /* Tippfläche mindestens 44 px hoch, ohne dass die Zeilen auseinanderrücken. */
+    header a,
+    main a {
+      display: inline-block;
+      padding-block: 10px;
+      margin-block: -10px;
+    }
+
+    .vorschau {
+      padding-block: 6px;
+      background-color: var(--linie);
+      font-size: 0.8125rem;
+      line-height: 1.4;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 28px;
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+
+    footer a {
+      padding-block: 10px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <p class="vorschau">Vorschau – diese Seite ist noch nicht veröffentlicht.</p>
+
+  <header>
+    <p><a href="/" aria-label="Irmin David Vincenz – zur Startseite">Irmin David Vincenz</a></p>
+  </header>
+
+  <main>
+    <h1>Hier steht nichts.</h1>
+    <p>Die Skulpturen findest du auf der Startseite.</p>
+    <p><a href="/">Zur Startseite</a></p>
+  </main>
+
+  <footer>
+    <a href="/impressum.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz</a>
+  </footer>
+</body>
+</html>

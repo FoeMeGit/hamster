@@ -1,0 +1,5 @@
+pytest
+playwright
+pillow>=11.3
+segno
+reportlab

@@ -1,0 +1,641 @@
+/* Erscheinungsbild der Seite „Hamster“.
+   Der Hamster steht im Licht, der Wal taucht ins Dunkle: Der Grund ist helles
+   Gartengrün, der Abschnitt des Wals liegt in beiden Erscheinungsbildern auf tiefem
+   Eibengrün. Das Goldgelb des Hamsters ist der einzige Akzent. */
+
+/* Commissioner (OFL, siehe fonts/LIZENZ.txt) mit den Achsen wght und FLAR. */
+@font-face {
+  font-family: "Commissioner";
+  src: url("../fonts/commissioner-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Werte ---------------------------------------------------------------- */
+
+:root {
+  color-scheme: light dark;
+
+  --grund: #eff4ea;
+  --text: #14291d;
+  --gedaempft: #4a6152;
+  --linie: #c6d3c2;
+  --akzent: #e8b21f;
+  --auf-akzent: #14291d;
+  --fokus: #8a6100;
+  --tiefe: #0f3324;
+
+  --schrift: "Commissioner", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --rand: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --lesebreite: 680px;
+  --rahmenbreite: 1120px;
+  --abschnitt: clamp(3.5rem, 2rem + 6vw, 7rem);
+  --kurve: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #1a2c22;
+    --text: #e9f0e4;
+    --gedaempft: #a9bcab;
+    --linie: #3a5043;
+    --akzent: #edbb35;
+    --fokus: #edbb35;
+    --tiefe: #0c1d15;
+  }
+}
+
+/* --- Grundlagen ----------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding-top: env(safe-area-inset-top);
+  background-color: var(--grund);
+  color: var(--text);
+  font-family: var(--schrift);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* Volle FLAR-Achse: Die Striche laufen aus wie mit dem Meißel gesetzt. */
+h1,
+h2 {
+  font-variation-settings: "FLAR" 100;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* Beide Größen sind an die Breite gebunden, damit das längste Wort auch bei
+   320 px und doppelter Schriftgröße in die Zeile passt. */
+h1 {
+  font-size: min(6rem, 14.4vw);
+  line-height: 0.94;
+}
+
+h2 {
+  font-size: min(2.5rem, 14.4vw);
+  line-height: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--akzent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 3px;
+}
+
+/* Ziel des Sprunglinks: bekommt den Fokus, ist aber nichts zum Bedienen. */
+main:focus-visible {
+  outline: none;
+}
+
+/* --- Bausteine ------------------------------------------------------------ */
+
+/* Lesespalte: seitlicher Rand außen, höchstens 680 px Text innen. Auf breiten
+   Bildschirmen beginnt sie an der linken Kante des 1120 px breiten Rahmens. */
+.spalte,
+.vorschau {
+  padding-inline: max(var(--rand), (100% - var(--rahmenbreite)) / 2);
+}
+
+.spalte > * {
+  max-width: var(--lesebreite);
+}
+
+.sprunglink {
+  position: absolute;
+  z-index: 1;
+  top: calc(8px + env(safe-area-inset-top));
+  left: var(--rand);
+  padding: 10px 16px;
+  background-color: var(--text);
+  color: var(--grund);
+  transform: translateY(calc(-200% - env(safe-area-inset-top)));
+}
+
+.sprunglink:focus {
+  transform: none;
+}
+
+.vorschau {
+  padding-block: 6px;
+  background-color: var(--linie);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.bild {
+  position: relative;
+  display: block;
+}
+
+/* Der Fokusrahmen liegt innen auf dem Foto: Außen würde der Streifen ihn
+   abschneiden. Zwei Töne, damit er sich von jedem Motiv abhebt. */
+.bild:focus-visible {
+  outline: none;
+}
+
+.bild:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--akzent);
+  outline: 3px solid var(--auf-akzent);
+  outline-offset: -7px;
+}
+
+/* Wischbarer Bildstreifen: Alle Fotos sind gleich hoch, die Breite folgt dem
+   Seitenverhältnis. Das zweite ragt am Rand herein. Im Querformat begrenzt die
+   Fensterhöhe die Fotos. */
+.streifen {
+  --hoehe: min(61vw, 440px, 85svh);
+  display: flex;
+  gap: 8px;
+  padding-inline: var(--rand);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--rand);
+  scroll-snap-type: x mandatory;
+}
+
+.streifen .bild {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.streifen img {
+  width: auto;
+  max-width: none;
+  height: var(--hoehe);
+}
+
+.knopf {
+  display: inline-block;
+  padding: 14px 22px 15px;
+  border-radius: 12px;
+  background-color: var(--akzent);
+  color: var(--auf-akzent);
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  text-wrap: balance;
+  transition: transform 160ms var(--kurve);
+}
+
+.knopf .hinweis {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 450;
+}
+
+.knopf:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .knopf:hover {
+    background-color: color-mix(in srgb, var(--akzent) 85%, white);
+  }
+
+  a:not(.knopf, .bild):hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+/* --- Abschnitte ----------------------------------------------------------- */
+
+/* Name und Adresse stehen wie auf einem Werkschild direkt untereinander. */
+body > header {
+  padding-top: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Tippfläche mindestens 44 px hoch, ohne dass die Zeile wächst. */
+body > header a {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
+}
+
+.dachzeile {
+  color: var(--gedaempft);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.einstieg h1 {
+  margin-top: 22px;
+}
+
+.einstieg h1 + p {
+  margin-top: 16px;
+}
+
+.einstieg .bild {
+  margin-top: 24px;
+}
+
+/* Zuschnitt des Hochformats auf den Hamster: Kopf bis Pfoten bleiben sichtbar. */
+.einstieg img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+main > section:not(.einstieg) {
+  padding-block: var(--abschnitt);
+}
+
+h2 + p {
+  margin-top: 16px;
+}
+
+p + p {
+  margin-top: 24px;
+}
+
+.dachzeile + p,
+.spalte + .streifen {
+  margin-top: 28px;
+}
+
+#wal {
+  --grund: var(--tiefe);
+  --text: #f4f8f2;
+  --gedaempft: #a9bcab;
+  --fokus: var(--akzent);
+  background-color: var(--grund);
+  color: var(--text);
+}
+
+#wal .streifen {
+  --hoehe: min(108vw, 640px, 85svh);
+}
+
+#kuenstler {
+  padding-bottom: 0;
+}
+
+/* Rechtsseiten: main ist selbst die Lesespalte. Ruhigere Überschriften als auf der
+   Startseite, jede eng an ihrem Text und deutlich abgesetzt vom vorigen. */
+main.spalte {
+  padding-block: 2.25rem 3.5rem;
+  overflow-wrap: break-word; /* lange Rechtswörter bei großer Schrift */
+}
+
+main.spalte > h1 {
+  font-size: min(2.75rem, 14.4vw);
+  line-height: 1;
+}
+
+main.spalte > h2 {
+  margin-top: 2.5rem;
+  font-size: min(1.5rem, 11.2vw);
+  line-height: 1.15;
+}
+
+main.spalte > h2 + p {
+  margin-top: 0.5rem;
+}
+
+main.spalte > p + p {
+  margin-top: 1rem;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+footer a {
+  padding-block: 10px;
+  font-size: 1rem;
+}
+
+/* --- Breite Bildschirme --------------------------------------------------- */
+
+@media (min-width: 900px) {
+  body {
+    font-size: 1.25rem;
+  }
+
+  /* Auch hier an die Breite gebunden, damit bei doppelter Schriftgröße neben der
+     Überschrift Platz für die zweite Spalte bleibt. Die h1 wächst nicht über 96 px,
+     weil der Rahmen ab 1160 px nicht mehr breiter wird. */
+  h2 {
+    font-size: min(3.25rem, 5.8vw);
+  }
+
+  h1 {
+    font-size: min(5.8rem, 7.2vw, 96px);
+  }
+
+  /* Links oben Name und Adresse, links unten die Ansage, rechts das Foto. */
+  .einstieg {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    column-gap: 48px;
+    padding-inline: max(var(--rand), (100% - var(--rahmenbreite)) / 2);
+  }
+
+  .einstieg .spalte {
+    display: flex;
+    flex-direction: column;
+    padding-inline: 0;
+  }
+
+  /* Mindestabstand, falls große Schrift die Spalte füllt. */
+  .einstieg .dachzeile {
+    margin-bottom: 22px;
+  }
+
+  .einstieg h1 {
+    margin-top: auto;
+  }
+
+  .einstieg h1 + p {
+    margin-top: 24px;
+  }
+
+  /* Eine Zeile nach oben, damit das Foto auf Höhe des Namens beginnt. */
+  .einstieg .bild {
+    margin-top: -1.35em;
+  }
+
+  .einstieg img {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* Überschrift links, Text rechts daneben. */
+  main > section:not(.einstieg) .spalte {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 1.4fr);
+    column-gap: 48px;
+  }
+
+  main > section:not(.einstieg) .spalte > p {
+    grid-column: 2;
+  }
+
+  h2 + p {
+    margin-top: 0.4rem;
+  }
+
+  /* Beide Fotos nebeneinander und gleich hoch: Die Breiten teilen sich im
+     Verhältnis der Seitenverhältnisse auf. */
+  .streifen {
+    padding-inline: max(var(--rand), (100% - var(--rahmenbreite)) / 2);
+    overflow-x: visible;
+  }
+
+  .streifen .bild {
+    flex: calc(4 / 3) 1 0;
+  }
+
+  .streifen .bild + .bild {
+    flex-grow: calc(3 / 2);
+  }
+
+  #wal .streifen .bild {
+    flex-grow: calc(3 / 4);
+  }
+
+  #wal .streifen .bild + .bild {
+    flex-grow: calc(2 / 3);
+  }
+
+  .streifen img {
+    width: 100%;
+    height: auto;
+  }
+
+  .spalte + .streifen {
+    margin-top: 48px;
+  }
+}
+
+/* --- Niedrige Bildschirme (Handy quer) ------------------------------------- */
+
+@media (max-height: 500px) {
+  /* Breiter Ausschnitt, der Kopf und Pfoten des Hamsters zeigt. */
+  .einstieg img {
+    max-height: 85svh;
+    object-position: 50% 62%;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 500px) {
+  #wal .streifen .bild {
+    flex: none;
+  }
+
+  #wal .streifen img {
+    width: auto;
+    height: var(--hoehe);
+  }
+}
+
+/* --- Großansicht ---------------------------------------------------------- */
+
+/* Solange die Großansicht offen ist, rollt die Seite dahinter nicht. */
+.gesperrt {
+  overflow: hidden;
+}
+
+/* Der Dialog füllt das Fenster und blendet über; nur seine Bühne wächst, damit
+   am Rand des dunklen Grunds nichts durchscheint. */
+.gross {
+  --fokus: var(--akzent);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: #08140d;
+  color: #f4f8f2;
+  opacity: 0;
+  transition: opacity 180ms var(--kurve);
+}
+
+.gross::backdrop {
+  background: transparent;
+}
+
+.buehne {
+  height: 100%;
+  transform: scale(0.95);
+  transition: transform 180ms var(--kurve);
+}
+
+.gross.offen {
+  opacity: 1;
+  transition-duration: 300ms;
+}
+
+.gross.offen .buehne {
+  transform: none;
+  transition-duration: 300ms;
+}
+
+/* Die Schiene füllt die Bühne. Oben bleibt der Streifen für den Knopf frei, sonst
+   hält sie nur Abstand zu Kamera und Gestenleiste. */
+.schiene {
+  --knopfstreifen: calc(max(10px, env(safe-area-inset-top)) + 56px);
+  container-type: size;
+  display: flex;
+  height: 100%;
+  padding: var(--knopfstreifen) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+}
+
+.schiene:focus-visible {
+  outline-offset: -3px;
+}
+
+/* So groß, wie Fläche und Datei erlauben. --verhaeltnis und --breite der großen Datei
+   setzt site.js: So steht schon das Vorschaubild in der endgültigen Größe da. */
+.gross img {
+  flex: none;
+  /* Rückfall für Browser ohne Container-Einheiten (Safari vor 16). */
+  max-width: 100%;
+  width: auto;
+  width: min(100cqw, 100cqh * var(--verhaeltnis), var(--breite));
+  max-height: 100%;
+  margin: auto;
+  aspect-ratio: var(--verhaeltnis);
+}
+
+/* Querfoto auf dem hochkant gehaltenen Handy: volle Höhe, seitlich verschiebbar. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .gross img.quer {
+    width: auto;
+    max-width: none;
+    height: 100%;
+  }
+}
+
+/* Auf großen Bildschirmen ringsum Luft. */
+@media (min-width: 900px) and (min-height: 501px) {
+  .schiene {
+    padding: var(--knopfstreifen) 12px;
+  }
+}
+
+.gross button {
+  position: absolute;
+  z-index: 1; /* über der Schiene, auch wo sie eine eigene Ebene bildet */
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #26382e;
+  color: inherit;
+  font: 2rem/1 var(--schrift);
+  cursor: pointer;
+  transition: transform 160ms var(--kurve);
+}
+
+.gross button:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gross button:hover {
+    background-color: #3b4f43;
+  }
+}
+
+/* --- Einblendung beim Laden ----------------------------------------------- */
+
+/* Nur der Text des Einstiegs, einmal. Der unsichtbare Zustand steht allein in den
+   Keyframes: Ohne Animation ist alles da. Das Foto bleibt außen vor, damit es
+   so früh wie möglich erscheint. */
+@media (prefers-reduced-motion: no-preference) {
+  .einstieg .spalte > * {
+    animation: auftritt 450ms var(--kurve) backwards;
+  }
+
+  .einstieg .spalte > h1 {
+    animation-delay: 50ms;
+  }
+
+  .einstieg .spalte > h1 + p {
+    animation-delay: 100ms;
+  }
+}
+
+@keyframes auftritt {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* --- Weniger Bewegung ----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  /* Die Großansicht blendet weiter über, aber nichts bewegt sich. */
+  .gross {
+    transition-duration: 180ms !important;
+  }
+
+  .gross.offen {
+    transition-duration: 300ms !important;
+  }
+
+  .buehne,
+  .gross.offen .buehne {
+    transform: none;
+  }
+}
