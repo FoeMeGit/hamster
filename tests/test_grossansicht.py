@@ -231,7 +231,8 @@ def test_erst_vorschau_dann_grosses_foto(seite, name, breite, hoehe):
     assert len(angehalten) == 1
     angehalten[0].continue_()
     page.wait_for_function(GROSSES_FOTO_DA, arg=gross)
-    assert foto.evaluate("b => b.complete && b.naturalWidth > 0")
+    # Nach dem Wechsel der Adresse lädt das Bild aus dem Zwischenspeicher nach: erst fertig, dann messen.
+    assert foto.evaluate("b => b.decode().then(() => b.complete && b.naturalWidth > 0)")
     assert foto.evaluate(KASTEN) == vorher, "beim Austausch darf nichts springen"
 
 
